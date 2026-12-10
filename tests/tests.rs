@@ -111,6 +111,7 @@ fn test_int() {
         assert_eq_fmt!(c"%- 10i", 23125 => " 23125    ");
         assert_eq_fmt!(c"%- 5i", 23125 => " 23125");
         assert_eq_fmt!(c"%- 4i", 23125 => " 23125");
+        assert_eq_fmt!(c"%- d", 42 => " 42");
         assert_eq_fmt!(c"%+ 010i", 23125 => "+000023125");
         assert_eq_fmt!(c"%+ 10i", 23125 => "    +23125");
         assert_eq_fmt!(c"%+ 5i", 23125 => "+23125");
@@ -235,6 +236,7 @@ fn test_hex() {
 fn test_float() {
     unsafe {
         assert_eq_fmt!(c"%f", 1234f64 => "1234.000000");
+        assert_eq_fmt!(c"%- f", 1.5f64 => " 1.500000");
         assert_eq_fmt!(c"%.5f", 1234f64 => "1234.00000");
         assert_eq_fmt!(c"%.*f", 1234f64, 3 => "1234.000");
     }

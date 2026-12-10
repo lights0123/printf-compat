@@ -76,7 +76,7 @@ macro_rules! define_numeric {
                     $w,
                     concat!(" {:<width$.prec$", $ty, "}"),
                     $data,
-                    width = ($width as usize).wrapping_sub(1),
+                    width = ($width as usize).saturating_sub(1),
                     prec = $precision as usize
                 )
             } else {
