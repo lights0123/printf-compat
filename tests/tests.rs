@@ -124,6 +124,17 @@ fn test_int() {
 }
 
 #[test]
+fn test_negative_star_arguments() {
+    unsafe {
+        // POSIX: a negative field width is a '-' flag followed by a positive
+        // field width, and a negative precision is taken as omitted.
+        assert_eq_fmt!(c"%*d", -5, 42 => "42   ");
+        assert_eq_fmt!(c"%.*d", -3, 42 => "42");
+        assert_eq_fmt!(c"%*.*s", -6, -2, c"abc" => "abc   ");
+    }
+}
+
+#[test]
 fn test_int_length_signed() {
     unsafe {
         assert_eq_fmt!(c"%hhi", -125 => "-125");

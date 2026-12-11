@@ -150,9 +150,16 @@ pub unsafe fn format(
             last_was_percent = false;
             continue;
         }
-        let (flags, sub) = parse_flags(sub);
-        let (width, sub) = unsafe { parse_width(sub, &mut args) };
+        let (mut flags, sub) = parse_flags(sub);
+        let (mut width, sub) = unsafe { parse_width(sub, &mut args) };
+        // POSIX: a negative field width is a '-' flag followed by a positive
+        // field width, and a negative precision is taken as omitted.
+        if width < 0 {
+            flags.insert(Flags::LEFT_ALIGN);
+            width = width.saturating_abs();
+        }
         let (precision, sub) = unsafe { parse_precision(sub, &mut args) };
+        let precision = precision.filter(|&precision| precision >= 0);
         let (length, sub) = parse_length(sub);
         let ch = sub
             .first()
